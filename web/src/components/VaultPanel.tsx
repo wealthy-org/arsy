@@ -23,7 +23,7 @@ function explain(e: unknown) {
 }
 
 export function VaultPanel() {
-  const { address, chainId } = useConnection();
+  const { address, chainId, connector } = useConnection();
   const [injected] = useConnectors();
   const connect = useConnect();
   const switchChain = useSwitchChain();
@@ -71,6 +71,14 @@ export function VaultPanel() {
         : deposit
           ? { address: VAULT!, abi: vaultAbi, functionName: "deposit", args: [units, address!] } as const
           : { address: VAULT!, abi: vaultAbi, functionName: "redeem", args: [units, address!, address!] } as const;
+      // The app reads through its own RPC, but the wallet signs through its own. Never send unless the wallet sees the vault too:
+      // on a local fork the chain ID matches mainnet, and an approval would otherwise go out there for real.
+      const wallet = (await connector!.getProvider()) as { request(a: { method: string; params: unknown[] }): Promise<string> };
+      const code = await wallet.request({ method: "eth_getCode", params: [VAULT, "latest"] });
+      if (!code || code === "0x") {
+        setNote({ ok: false, text: "Your wallet is on a network where this vault does not exist. Nothing was sent." });
+        return;
+      }
       await client!.simulateContract({ ...call, account: address } as never);
       // A swap that is first in its block writes a price observation and costs more than the estimate, so leave headroom.
       const gas = (await client!.estimateContractGas({ ...call, account: address } as never)) * 13n / 10n;
