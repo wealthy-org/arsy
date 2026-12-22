@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
+web/next-env.d.ts
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARSY: one USDG deposit, routed across Stock Token pools</title>
+<meta name="description" content="ARSY is a yield vault being built on Robinhood Chain. Deposit USDG once and it moves liquidity to the Stock Token pool earning the most in fees.">
+<link rel="icon" href="mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="mark.svg" alt="" width="26" height="32"><span>ARSY</span></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#pools">Pools</a><a href="#how">How it works</a><a href="#terms">Fees and risks</a><a href="#roadmap">Roadmap</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <svg class="guilloche" aria-hidden="true"></svg>
+  <div class="hero-copy">
+    <h1>Deposit once. The liquidity moves to where the fees are.</h1>
+    <p class="lead">ARSY is a USDG vault for Stock Token pools on Robinhood Chain. It harvests trading fees, compounds them, and rotates to another pool when that pool pays enough more to cover the move.</p>
+    <p class="actions"><a class="btn" href="#pools">See the live pools</a><a class="link" href="#terms">Read the risks first</a></p>
+    <p class="status">In development. Deposits are not open and the contracts are not audited.</p>
+  </div>
+  <figure class="dial">
+    <div class="dial-stage">
+      <svg id="dial" viewBox="-52 0 504 400" role="img" aria-label="Seven candidate pools on a ring, with a marker on the one with the highest fee APY"></svg>
+      <img class="dial-mark" src="mark.svg" alt="ARSY">
+    </div>
+    <figcaption><span id="dial-pool">USDG / ANT 0.05%</span><strong id="dial-apy">100.79%</strong><small>Highest fee APY among the candidates. An illustration of the rule, not a vault position.</small></figcaption>
+  </figure>
+</section>
+
+<section id="pools" class="sheet">
+  <div class="head">
+    <h2>The pools ARSY is built to choose from</h2>
+    <p id="source" role="status">Loading live figures from DefiLlama.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Pool on Uniswap V3</th><th scope="col">Fee APY</th><th scope="col">30-day mean</th><th scope="col">TVL</th><th scope="col">Contract</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="note">APY comes from trading fees only and is a pool-wide average. It changes daily and does not include price loss.</p>
+</section>
+
+<section id="how" class="how">
+  <h2>What happens to your USDG</h2>
+  <ol>
+    <li><h3>Deposit</h3><p>You send USDG to an ERC-4626 vault and receive arsyUSDG shares.</p></li>
+    <li><h3>Provide liquidity</h3><p>Part of the USDG is swapped into the pool's Stock Token, and both go into a Uniswap V3 range.</p></li>
+    <li><h3>Harvest and compound</h3><p>A keeper collects the fees. After the performance fee, they go back into the position.</p></li>
+    <li><h3>Rotate</h3><p>The keeper scores each pool on 24-hour and 7-day fee rates, subtracts swap and gas costs, and moves only past a set margin.</p></li>
+    <li><h3>Withdraw</h3><p>You redeem shares and receive USDG.</p></li>
+  </ol>
+  <aside class="payout">
+    <h3>Two ways to take the yield</h3>
+    <div class="tabs" role="group" aria-label="Payout mode">
+      <button aria-pressed="true" data-mode="c">Compound in USDG</button>
+      <button aria-pressed="false" data-mode="s">Earn in Stock</button>
+    </div>
+    <p data-panel="c">Fees are reinvested, so each share is worth more when the pool earns more than it loses to price moves.</p>
+    <p data-panel="s" hidden>Your share of the fees is swapped into a Stock Token you pick, such as NVDA, SPY or QQQ. Your principal stays in the vault. Planned for the second release.</p>
+  </aside>
+</section>
+
+<section id="terms" class="terms">
+  <div class="fee">
+    <p class="big">10%</p>
+    <p>of harvested LP fees. No fee on your principal.</p>
+  </div>
+  <div>
+    <h2>What can go wrong</h2>
+    <dl>
+      <dt>Price moves</dt><dd>If the Stock Token moves sharply, the position can lose more than it earned in fees. You can withdraw less than you deposited.</dd>
+      <dt>Smart contract bugs</dt><dd>The contracts are not written or audited yet. Public deposits should wait for an audit.</dd>
+      <dt>Closed markets</dt><dd>Stock price feeds update on weekdays. Over weekends the reference price goes stale.</dd>
+      <dt>Who cannot use it</dt><dd>Robinhood restricts Stock Tokens for people in the US and several other places. They give no ownership rights in the underlying company.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="roadmap" class="road">
+  <h2>Each release ends with a public transaction you can open</h2>
+  <ol>
+    <li><h3>One pool</h3><p>Vault, strategy and fee split with internal funds.</p><span>Not shipped</span></li>
+    <li><h3>Public deposits</h3><p>Open USDG deposits and Earn in Stock.</p><span>Not shipped</span></li>
+    <li><h3>Rotation</h3><p>Automatic moves between pools, with a public rotation log.</p><span>Not shipped</span></li>
+    <li><h3>Expansion</h3><p>Uniswap V4, WETH pairs and access for AI agents.</p><span>Not shipped</span></li>
+  </ol>
+</section>
+
+<section class="faq">
+  <h2>Questions depositors should ask</h2>
+  <details><summary>Is the APY above what I will earn?</summary><p>No. It is what the whole pool earned from fees. Your result depends on the price range, the price of the Stock Token, rotation costs and the 10% fee.</p></details>
+  <details><summary>Why not rotate every time another pool looks better?</summary><p>Each move means swapping assets, which costs money. A short fee spike can cost more to chase than it pays.</p></details>
+  <details><summary>Can I deposit today?</summary><p>No. Nothing is deployed. Treat any site or account asking you to send funds to ARSY now as fake.</p></details>
+</section>
+</main>
+
+<footer>
+  <p><img src="mark.svg" alt="" width="20" height="25"> ARSY. Auto-Rotating Stock Yield.</p>
+  <p>Not investment advice. ARSY is not affiliated with or endorsed by Robinhood or Uniswap. <a href="https://docs.robinhood.com/rhj/restricted-jurisdictions" rel="noopener">Restricted jurisdictions</a></p>
+</footer>
+<script src="main.js"></script>
+<script src="motion.js"></script>
+</body>
+</html>
