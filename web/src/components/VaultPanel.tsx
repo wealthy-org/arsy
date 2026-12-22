@@ -45,6 +45,11 @@ export function VaultPanel() {
     args: address && VAULT && [address, VAULT], query: { enabled: !!address && !!VAULT },
   });
   const [busy, setBusy] = useState(false);
+  const typed = amount && amount !== "." ? parseUnits(amount, side === "Deposit" ? 6 : 12) : 0n;
+  const quote = useReadContract({
+    address: VAULT, abi: vaultAbi, functionName: side === "Deposit" ? "previewDeposit" : "previewRedeem", args: [typed],
+    chainId: robinhood.id, query: { enabled: !!VAULT && typed > 0n },
+  });
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
 
   const held = balance.data === undefined ? null : Number(formatUnits(balance.data, 6));
@@ -52,7 +57,7 @@ export function VaultPanel() {
 
   const deposit = side === "Deposit";
   const decimals = deposit ? 6 : 12;
-  const units = amount && amount !== "." ? parseUnits(amount, decimals) : 0n;
+  const units = typed;
   const shares = vault.data?.shares ?? 0n;
   const over = deposit ? held !== null && Number(amount) > held : !!VAULT && units > shares;
   const needsApproval = deposit && (allowance.data ?? 0n) < units;
@@ -83,6 +88,12 @@ export function VaultPanel() {
       setBusy(false);
     }
   }
+
+  const receive = !VAULT ? "Shown after launch"
+    : typed === 0n ? "Enter an amount"
+    : quote.isError ? "Could not be read"
+    : quote.data === undefined ? "Reading"
+    : `≈ ${Number(formatUnits(quote.data as bigint, deposit ? 12 : 6)).toLocaleString("en-US", { maximumFractionDigits: deposit ? 4 : 2 })} ${deposit ? "arsyUSDG" : "USDG"}`;
 
   return (
     <aside className="card" aria-label={`${side} form`}>
@@ -124,6 +135,7 @@ export function VaultPanel() {
       )}
 
       <dl className="rows">
+        <div><dt>You receive</dt><dd>{receive}</dd></div>
         <div><dt>Fee on earnings</dt><dd>10%</dd></div>
       </dl>
 
@@ -143,7 +155,11 @@ export function VaultPanel() {
       )}
       {note && <p className={note.ok ? "ok" : "error"} role="status">{note.text}</p>}
       {error && <p className="error" role="alert">{/provider/i.test(error.message) ? "No browser wallet found. Install one, then reload." : error.message.split("\n")[0]}</p>}
-      {shares > 0n && (
+      {shares === 0n ? (
+        <dl className="rows">
+          <div><dt>Your position</dt><dd>{!VAULT ? "Shown after launch" : !address ? "Connect to see it" : vault.isError ? "Could not be read" : !vault.data ? "Reading" : "None yet"}</dd></div>
+        </dl>
+      ) : (
         <dl className="rows">
           <div><dt>Your shares</dt><dd>{Number(formatUnits(shares, 12)).toLocaleString("en-US", { maximumFractionDigits: 4 })}</dd></div>
           <div><dt>Value in USDG</dt><dd>{Number(formatUnits(vault.data!.value, 6)).toLocaleString("en-US", { maximumFractionDigits: 2 })}</dd></div>

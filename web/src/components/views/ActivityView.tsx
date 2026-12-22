@@ -10,26 +10,25 @@ export function ActivityView() {
   const v = vault.data;
   const sum = (k: "usdgFees" | "usdgToTreasury") =>
     v?.events.reduce((a, e) => a + (e.eventName === "Harvested" ? (e.args[k] ?? 0n) : 0n), 0n) ?? 0n;
+  const pending = !VAULT ? "After launch" : vault.error ? "Could not be read" : "Reading";
   return (
     <>
       <PageHead title="Activity"><p>Vault figures, buybacks and every move.</p></PageHead>
-      {VAULT && v && (
-        <section>
-          <h2>Vault</h2>
-          <dl className="rows">
-            <div><dt>Total value locked</dt><dd>{money(v.totalAssets)}</dd></div>
-            <div><dt>Share price</dt><dd>{money(v.sharePrice, 6)}</dd></div>
-            <div><dt>LP fees harvested, USDG side</dt><dd>{money(sum("usdgFees"), 6)}</dd></div>
-            <div><dt>Kept for depositors, USDG side</dt><dd>{money(sum("usdgFees") - sum("usdgToTreasury"), 6)}</dd></div>
-          </dl>
-          <h3>Share price at each deposit</h3>
-          {v.prices.length < 2 ? <p className="empty">The chart starts after the second deposit.</p> : (
-            <LineChart title="USDG paid per vault share at each deposit" zoom digits={6} unit="" dates={v.prices.map((p) => p.time)}
-              lines={[{ label: "USDG per share", color: "#1F7A55", values: v.prices.map((p) => p.price) }]} />
-          )}
-          <p className="next"><a href={explorer("address", VAULT)} target="_blank" rel="noopener">Vault contract on the explorer</a></p>
-        </section>
-      )}
+      <section>
+        <h2>Vault</h2>
+        <dl className="rows">
+          <div><dt>Total value locked</dt><dd>{v ? money(v.totalAssets) : pending}</dd></div>
+          <div><dt>Share price</dt><dd>{v ? money(v.sharePrice, 6) : pending}</dd></div>
+          <div><dt>LP fees harvested, USDG side</dt><dd>{v ? money(sum("usdgFees"), 6) : pending}</dd></div>
+          <div><dt>Kept for depositors, USDG side</dt><dd>{v ? money(sum("usdgFees") - sum("usdgToTreasury"), 6) : pending}</dd></div>
+        </dl>
+        <h3>Share price at each deposit</h3>
+        {!v || v.prices.length < 2 ? <p className="empty">{VAULT ? "The chart starts after the second deposit." : "The chart starts once the vault is live and has two deposits."}</p> : (
+          <LineChart title="USDG paid per vault share at each deposit" zoom digits={6} unit="" dates={v.prices.map((p) => p.time)}
+            lines={[{ label: "USDG per share", color: "#1F7A55", values: v.prices.map((p) => p.price) }]} />
+        )}
+        {VAULT && <p className="next"><a href={explorer("address", VAULT)} target="_blank" rel="noopener">Vault contract on the explorer</a></p>}
+      </section>
       <section>
         <h2>Onchain history</h2>
         {vault.error && <p className="error" role="alert">The vault could not be read. <button className="text" onClick={() => vault.refetch()}>Try again</button></p>}
@@ -58,6 +57,10 @@ export function ActivityView() {
       </section>
       <section>
         <h2>$ARSY buyback and burn</h2>
+        <dl className="rows">
+          <div><dt>Total $ARSY bought back</dt><dd>None yet</dd></div>
+          <div><dt>Total $ARSY burned</dt><dd>None yet</dd></div>
+        </dl>
         <p className="empty">No buybacks yet. The team runs them manually, and each recorded one will be listed here.</p>
       </section>
     </>

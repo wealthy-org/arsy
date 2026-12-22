@@ -42,7 +42,7 @@ export default async function Home() {
     <li><h3>Deposit</h3><p>You send USDG to an ERC-4626 vault and receive arsyUSDG shares.</p></li>
     <li><h3>Provide liquidity</h3><p>Part of the USDG is swapped into the pool's Stock Token, and both go into a Uniswap V3 range.</p></li>
     <li><h3>Harvest and compound</h3><p>A keeper collects the fees. After the performance fee, they go back into the position.</p></li>
-    <li><h3>Rotate</h3><p>The keeper scores each pool on 24-hour and 7-day fee rates, subtracts swap and gas costs, and moves only past a set margin.</p></li>
+    <li><h3>Rotate</h3><p>The keeper scores each pool on 24-hour and 7-day fee rates, subtracts swap costs, and moves only past a set margin.</p></li>
     <li><h3>Withdraw</h3><p>You redeem shares and receive USDG.</p></li>
   </ol>
   <PayoutTabs />
@@ -58,7 +58,7 @@ export default async function Home() {
     <h2>What can go wrong</h2>
     <dl>
       <dt style={{ "--i": 0 } as React.CSSProperties}>Price moves</dt><dd style={{ "--i": 0 } as React.CSSProperties}>If the Stock Token moves sharply, the position can lose more than it earned in fees. You can withdraw less than you deposited.</dd>
-      <dt style={{ "--i": 1 } as React.CSSProperties}>Smart contract bugs</dt><dd style={{ "--i": 1 } as React.CSSProperties}>The contracts are not written or audited yet. Public deposits should wait for an audit.</dd>
+      <dt style={{ "--i": 1 } as React.CSSProperties}>Smart contract bugs</dt><dd style={{ "--i": 1 } as React.CSSProperties}>The contract is not audited or deployed. Public deposits should wait for an audit.</dd>
       <dt style={{ "--i": 2 } as React.CSSProperties}>Closed markets</dt><dd style={{ "--i": 2 } as React.CSSProperties}>Stock price feeds update on weekdays. Over weekends the reference price goes stale.</dd>
       <dt style={{ "--i": 3 } as React.CSSProperties}>Who cannot use it</dt><dd style={{ "--i": 3 } as React.CSSProperties}>Robinhood restricts Stock Tokens for people in the US and several other places. They give no ownership rights in the underlying company.</dd>
     </dl>
