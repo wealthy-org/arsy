@@ -1,9 +1,11 @@
 "use client";
 import Link from "next/link";
+import { isAddressEqual, type Address } from "viem";
 import { PoolIcons } from "@/components/PoolIcons";
 import type { Rotation } from "@/lib/data";
 import { useRotation } from "@/lib/data";
 import { byId, explorer, pct, week } from "@/lib/format";
+import { POOLS } from "@/lib/pools";
 import type { useVault } from "@/lib/useVault";
 
 export function PageHead({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
@@ -40,19 +42,34 @@ export function PoolList({ data }: { data: Rotation }) {
   );
 }
 
-export type VaultEvent = NonNullable<ReturnType<typeof useVault>["data"]>["events"][number];
+type VaultData = NonNullable<ReturnType<typeof useVault>["data"]>;
+export type VaultEvent = VaultData["events"][number] | VaultData["mine"][number];
+
+export const poolAt = (address?: Address) => POOLS.find((p) => !!address && isAddressEqual(p.address, address));
+
+function PoolName({ at }: { at?: Address }) {
+  const pool = poolAt(at);
+  return pool ? <><PoolIcons pool={pool} />{pool.name}</> : <>unknown pool</>;
+}
 
 export function EventList({ events, empty }: { events: VaultEvent[]; empty: string }) {
   if (!events.length) return <p className="empty">{empty}</p>;
   return (
     <ol className="log">
-      {events.map((e) => (
-        <li key={`${e.transactionHash}-${e.logIndex}`}>
-          <span>Block {e.blockNumber.toString()}</span>
-          <span><strong>{e.eventName}</strong></span>
-          <a href={explorer("tx", e.transactionHash)} target="_blank" rel="noopener">View transaction</a>
-        </li>
-      ))}
+      {events.map((e) => {
+        const args = e.args as { fromPool?: Address; toPool?: Address; pool?: Address };
+        return (
+          <li key={`${e.transactionHash}-${e.logIndex}`}>
+            <span>{e.time ?? `Block ${e.blockNumber}`}</span>
+            <span>
+              <strong>{e.eventName}</strong>{" "}
+              {e.eventName === "Rotated" ? <>from <PoolName at={args.fromPool} /> to <PoolName at={args.toPool} /></>
+                : args.pool ? <>in <PoolName at={args.pool} /></> : null}
+            </span>
+            <a href={explorer("tx", e.transactionHash)} target="_blank" rel="noopener">View transaction</a>
+          </li>
+        );
+      })}
     </ol>
   );
 }

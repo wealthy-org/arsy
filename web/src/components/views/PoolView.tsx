@@ -18,7 +18,7 @@ export function PoolView({ id }: { id: string }) {
   return (
     <>
       <PageHead title={<><PoolIcons pool={pool} />{pool.name}</>}>
-        <p><Link href="/app/pools">All pools</Link> · <a href={explorer("address", pool.address)} target="_blank" rel="noopener">Pool contract on the explorer</a></p>
+        <p><Link href="/app">All pools</Link> · <a href={explorer("address", pool.address)} target="_blank" rel="noopener">Pool contract on the explorer</a></p>
       </PageHead>
       <WithRotation>
         {(data) => {

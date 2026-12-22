@@ -258,3 +258,13 @@ main.docs{display:grid;grid-template-columns:220px minmax(0,720px);grid-template
 .icons img+img{margin-left:-5px}
 .page-head h1 .icons img{width:36px;height:36px}
 @media(max-width:600px){.pools .icons,.log .icons{display:flex;width:max-content;margin:0 0 6px}.log .icons{display:inline-flex;margin:0 6px 0 0}.log .icons img{width:22px;height:22px}}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--sage);width:max-content;max-width:100%;margin-bottom:16px}
+.seg button{border:0;background:none;color:var(--soft);font:600 .9rem var(--sans);padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tabs-bar{display:flex;gap:28px;border-bottom:1px solid var(--sage)}
+.tabs-bar button{border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);font:600 1rem var(--sans);padding:0 0 10px;min-height:44px;text-align:left;cursor:pointer}
+.tabs-bar button[aria-selected=true]{color:var(--deep);border-bottom-color:var(--ink)}
+#tab-panel h2{margin-top:32px}
+@media(max-width:600px){.tabs-bar{gap:18px}.tabs-bar button{font-size:.9rem}}
+@media(min-width:601px){.split .pools .cols,.split .pools a{grid-template-columns:minmax(0,1fr) repeat(3,4.8rem)}}
+.log .icons img{width:22px;height:22px}.log .icons{margin-right:6px}

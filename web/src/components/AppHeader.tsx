@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useConnect, useConnection, useConnectors, useDisconnect } from "wagmi";
 
-const TABS = [["/app", "Vault"], ["/app/pools", "Pools"], ["/app/activity", "Activity"], ["/app/portfolio", "Portfolio"], ["/docs", "Docs"]];
+const TABS = [["/app", "Vault"], ["/app/portfolio", "Portfolio"], ["/docs", "Docs"]];
 
 export function AppHeader() {
   const path = usePathname();
@@ -19,7 +19,7 @@ export function AppHeader() {
       </Link>
       <nav aria-label="App pages">
         {TABS.map(([href, label]) => {
-          const on = href === "/app" ? path === href : path.startsWith(href);
+          const on = href === "/app" ? path === href || path.startsWith("/app/pools") : path.startsWith(href);
           return <Link key={href} href={href} aria-current={on ? "page" : undefined}>{label}</Link>;
         })}
       </nav>
