@@ -29,7 +29,7 @@ export default function Docs() {
             <h2>Rotation</h2>
             <p>Each pool gets a score from its latest day and 7-day fee APY. The vault moves only when the expected gain beats the swap cost by a margin, and at most once every 3 days.</p>
             <p>The contract refuses to trade, and refuses deposits, when the pool price, its 30-minute average and Chainlink disagree. Stock price feeds pause on weekends, and deposits and moves pause with them.</p>
-            <p><Link href="/app">See the moves on past data</Link></p>
+            <p><Link href="/app/activity">See the moves on past data</Link></p>
           </section>
           <section id="fees">
             <h2>Fees</h2>

@@ -5,7 +5,8 @@ import { LineChart } from "@/components/LineChart";
 import { PoolIcons } from "@/components/PoolIcons";
 import { VaultPanel } from "@/components/VaultPanel";
 import { VAULT } from "@/lib/chain";
-import { byId, pct } from "@/lib/format";
+import { usePools, useRotation } from "@/lib/data";
+import { byId, money, pct, usd } from "@/lib/format";
 import { useVault } from "@/lib/useVault";
 import { PageHead, ranked, WithRotation } from "./parts";
 import { RotationTab, StatsTab } from "./VaultTabs";
@@ -43,6 +44,22 @@ function Replay() {
   );
 }
 
+function Summary() {
+  const vault = useVault();
+  const liquidity = usePools().reduce((a, p) => a + p.tvl, 0);
+  const rotation = useRotation();
+  const top = rotation.data && ranked(rotation.data)[0];
+  const wait = rotation.error ? "Could not be read" : "Reading";
+  return (
+    <dl className="summary">
+      <div><dt>Today the rule picks</dt><dd>{top ? <><PoolIcons pool={byId(top.id)} /><Link href={`/app/pools/${top.id}`}>{byId(top.id).name}</Link></> : wait}</dd></div>
+      <div><dt>Its fee APY, latest day, before price changes</dt><dd>{top ? pct(top.day) : wait}</dd></div>
+      <div><dt>Liquidity in the whitelisted pools</dt><dd>{usd(liquidity)}</dd></div>
+      <div><dt>Locked in the vault</dt><dd>{vault.data ? money(vault.data.totalAssets) : !VAULT ? "After launch" : vault.error ? "Could not be read" : "Reading"}</dd></div>
+    </dl>
+  );
+}
+
 export function VaultView({ tab: first }: { tab: "rotation" | "stats" }) {
   const [tab, setTab] = useState(first);
   const [chart, setChart] = useState<(typeof CHARTS)[number][0]>(VAULT ? "price" : "replay");
@@ -53,20 +70,9 @@ export function VaultView({ tab: first }: { tab: "rotation" | "stats" }) {
     <div className="split">
       <PageHead title="ARSY USDG vault">
         <span className="tag">{VAULT ? "Not audited" : "Preview"}</span>
+        <Summary />
       </PageHead>
       <div className="main-col">
-        <WithRotation>
-          {(data) => {
-            const top = ranked(data)[0];
-            return (
-              <div className="hero-stat">
-                <p>Today the rule picks <PoolIcons pool={byId(top.id)} /><Link href={`/app/pools/${top.id}`}>{byId(top.id).name}</Link></p>
-                <strong>{pct(top.day)}</strong>
-                <span>fee APY on the latest day, before price changes</span>
-              </div>
-            );
-          }}
-        </WithRotation>
         <section>
           <div className="seg" role="group" aria-label="Chart">
             {CHARTS.map(([id, label]) => <button key={id} aria-pressed={chart === id} onClick={() => setChart(id)}>{label}</button>)}

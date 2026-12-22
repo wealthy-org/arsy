@@ -3,8 +3,8 @@ import Link from "next/link";
 import { isAddressEqual, type Address } from "viem";
 import { PoolIcons } from "@/components/PoolIcons";
 import type { Rotation } from "@/lib/data";
-import { useRotation } from "@/lib/data";
-import { byId, explorer, pct, week } from "@/lib/format";
+import { usePools, useRotation } from "@/lib/data";
+import { byId, explorer, pct, usd, week } from "@/lib/format";
 import { POOLS } from "@/lib/pools";
 import type { useVault } from "@/lib/useVault";
 
@@ -23,16 +23,18 @@ export function WithRotation({ children }: { children: (data: Rotation) => React
 export const ranked = (data: Rotation) => [...data.scores].sort((a, b) => b.score - a.score);
 
 export function PoolList({ data }: { data: Rotation }) {
+  const live = usePools();
   const list = ranked(data);
   return (
     <ul className="pools">
-      <li className="cols" aria-hidden="true"><span>Pool</span><span>Latest day</span><span>7-day mean</span><span>Score</span></li>
+      <li className="cols" aria-hidden="true"><span>Pool</span><span>Latest day</span><span>7-day mean</span><span>Pool size</span><span>Score</span></li>
       {list.map((s, i) => (
         <li key={s.id}>
           <Link href={`/app/pools/${s.id}`} aria-label={`${byId(s.id).name}, latest day APY ${pct(s.day)}, 7-day mean ${pct(week(data.apy[s.id]))}, score ${pct(s.score)}`}>
             <span><PoolIcons pool={byId(s.id)} /><strong>{byId(s.id).name}</strong>{i === 0 && <em>Top score</em>}</span>
             <span>{pct(s.day)}</span>
             <span>{pct(week(data.apy[s.id]))}</span>
+            <span>{usd((live.find((p) => p.id === s.id) ?? byId(s.id)).tvl)}</span>
             <span>{pct(s.score)}</span>
             <i style={{ width: `${Math.max(0, (s.score / list[0].score) * 100)}%` }} />
           </Link>

@@ -21,14 +21,30 @@ export function RotationTab() {
         <div><dt>In range</dt><dd>{pool ? (v!.inRange ? "Yes" : "No") : none}</dd></div>
       </dl>
 
-      <h2>Rotations, rebalances and harvests</h2>
-      {vault.error && <p className="error" role="alert">The vault could not be read. <button className="text" onClick={() => vault.refetch()}>Try again</button></p>}
-      <EventList events={v?.events ?? []} empty="None yet. Each one is listed here with a link to its transaction." />
+      <History />
 
       <h2>Whitelisted pools</h2>
       <p className="muted">The score blends the latest day with the 7-day mean.</p>
       <WithRotation>{(data) => <PoolList data={data} />}</WithRotation>
 
+    </>
+  );
+}
+
+export function History() {
+  const vault = useVault();
+  return (
+    <>
+      <h2>Rotations, rebalances and harvests</h2>
+      {vault.error && <p className="error" role="alert">The vault could not be read. <button className="text" onClick={() => vault.refetch()}>Try again</button></p>}
+      <EventList events={vault.data?.events ?? []} empty="None yet. Each one is listed here with a link to its transaction." />
+    </>
+  );
+}
+
+export function Moves() {
+  return (
+    <>
       <h2>Moves in the simulation</h2>
       <WithRotation>
         {(data) => (
@@ -83,6 +99,14 @@ export function StatsTab() {
       </dl>
       {VAULT && <p className="next"><a href={explorer("address", VAULT)} target="_blank" rel="noopener">Vault contract on the explorer</a></p>}
 
+      <Buyback />
+    </>
+  );
+}
+
+export function Buyback() {
+  return (
+    <>
       <h2>$ARSY buyback and burn</h2>
       <dl className="rows">
         <div><dt>Total $ARSY bought back</dt><dd>None yet</dd></div>

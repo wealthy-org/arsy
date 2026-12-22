@@ -33,7 +33,7 @@ export default async function Home() {
   </div>
   <PoolTable pools={pools} />
   <p className="note">APY comes from trading fees only and is a pool-wide average. It changes daily and does not include price loss.</p>
-  <p className="next"><Link href="/app">See how the rotation rule scores these pools today</Link></p>
+  <p className="next"><Link href="/app/pools">See how the rotation rule scores these pools today</Link></p>
 </section>
 
 <section id="how" className="how">
@@ -46,7 +46,7 @@ export default async function Home() {
     <li><h3>Withdraw</h3><p>You redeem shares and receive USDG.</p></li>
   </ol>
   <PayoutTabs />
-  <p className="next"><Link href="/app">Replay the rotation rule on past data</Link></p>
+  <p className="next"><Link href="/app/activity">Replay the rotation rule on past data</Link></p>
 </section>
 
 <section id="terms" className="terms">
