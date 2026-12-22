@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LineChart } from "@/components/LineChart";
+import { PoolIcons } from "@/components/PoolIcons";
 import { VaultPanel } from "@/components/VaultPanel";
 import { VAULT } from "@/lib/chain";
 import { byId, pct } from "@/lib/format";
@@ -23,7 +24,7 @@ export function VaultView() {
             return (
               <>
                 <div className="hero-stat">
-                  <p>Today the rule picks <Link href={`/app/pools/${top.id}`}>{byId(top.id).name}</Link></p>
+                  <p>Today the rule picks <PoolIcons pool={byId(top.id)} /><Link href={`/app/pools/${top.id}`}>{byId(top.id).name}</Link></p>
                   <strong>{pct(top.day)}</strong>
                   <span>fee APY on the latest day, before price changes</span>
                 </div>

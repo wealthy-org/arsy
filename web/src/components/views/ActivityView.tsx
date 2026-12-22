@@ -1,5 +1,6 @@
 "use client";
 import { LineChart } from "@/components/LineChart";
+import { PoolIcons } from "@/components/PoolIcons";
 import { VAULT } from "@/lib/chain";
 import { byId, explorer, money, pct } from "@/lib/format";
 import { useVault } from "@/lib/useVault";
@@ -45,7 +46,7 @@ export function ActivityView() {
                   {[...data.moves].reverse().map((m) => (
                     <li key={m.date}>
                       <time dateTime={m.date}>{m.date}</time>
-                      <span>{byId(m.from).name} to <strong>{byId(m.to).name}</strong></span>
+                      <span><PoolIcons pool={byId(m.from)} />{byId(m.from).name} to <PoolIcons pool={byId(m.to)} /><strong>{byId(m.to).name}</strong></span>
                       <span>Swap cost {pct(m.cost)}</span>
                     </li>
                   ))}

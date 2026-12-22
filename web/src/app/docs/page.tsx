@@ -35,6 +35,7 @@ export default function Docs() {
             <h2>Fees</h2>
             <p>10% of harvested trading fees goes to the treasury, paid in USDG and Stock Token. There is no fee on your deposit. Swaps inside the vault pay the Uniswap pool fee, shared by all holders.</p>
             <p>The team buys back $ARSY manually.</p>
+            <p>Company logos belong to their owners and only identify each Stock Token. None of these companies endorses ARSY.</p>
           </section>
           <section id="risks">
             <h2>Risks</h2>

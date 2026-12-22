@@ -91,7 +91,7 @@ export default async function Home() {
 
 <footer>
   <p><img src="mark.svg" alt="" width={20} height={25} /> ARSY. Auto-Rotating Stock Yield.</p>
-  <p>Not investment advice. ARSY is not affiliated with or endorsed by Robinhood or Uniswap. <a href="https://docs.robinhood.com/rhj/restricted-jurisdictions" rel="noopener">Restricted jurisdictions</a></p>
+  <p>Not investment advice. ARSY is not affiliated with or endorsed by Robinhood or Uniswap. Company logos belong to their owners and only identify each Stock Token. <a href="https://docs.robinhood.com/rhj/restricted-jurisdictions" rel="noopener">Restricted jurisdictions</a></p>
 </footer>
       <Motion />
     </>

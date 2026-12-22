@@ -253,3 +253,8 @@ main.docs{display:grid;grid-template-columns:220px minmax(0,720px);grid-template
 @media(max-width:600px){.headline{grid-template-columns:1fr 1fr}.headline div:first-child{grid-column:1/-1}}
 .rows dt,.rows dd{border:0;padding:0}.rows dt{color:var(--soft);font-weight:400}
 .rows dd{color:var(--deep);flex:none;max-width:65%}
+.icons{display:inline-flex;vertical-align:middle;margin-right:10px;flex:none}
+.icons img{width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--sage);object-fit:contain;padding:2px}
+.icons img+img{margin-left:-5px}
+.page-head h1 .icons img{width:36px;height:36px}
+@media(max-width:600px){.pools .icons,.log .icons{display:flex;width:max-content;margin:0 0 6px}.log .icons{display:inline-flex;margin:0 6px 0 0}.log .icons img{width:22px;height:22px}}

@@ -1,4 +1,5 @@
 import type { Pool } from "@/lib/pools";
+import { PoolIcons } from "@/components/PoolIcons";
 
 const usd = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(2)}M` : `$${Math.round(n / 1e3)}K`);
 
@@ -12,7 +13,7 @@ export function PoolTable({ pools }: { pools: Pool[] }) {
       <tbody>
         {pools.map((p, i) => (
           <tr key={p.id} className={p.apy === top ? "lead-row" : undefined} style={{ "--i": i } as React.CSSProperties}>
-            <td data-l="Pool">{p.name}</td>
+            <td data-l="Pool"><PoolIcons pool={p} />{p.name}</td>
             <td data-l="Fee APY" style={{ "--bar": `${(p.apy / top) * 100}%` } as React.CSSProperties}>{p.apy.toFixed(2)}%</td>
             <td data-l="30-day mean">{p.mean30d.toFixed(2)}%</td>
             <td data-l="TVL">{usd(p.tvl)}</td>

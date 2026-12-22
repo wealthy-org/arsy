@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
+import { PoolIcons } from "@/components/PoolIcons";
 import type { Rotation } from "@/lib/data";
 import { useRotation } from "@/lib/data";
 import { byId, explorer, pct, week } from "@/lib/format";
 import type { useVault } from "@/lib/useVault";
 
-export function PageHead({ title, children }: { title: string; children?: React.ReactNode }) {
+export function PageHead({ title, children }: { title: React.ReactNode; children?: React.ReactNode }) {
   return <div className="page-head"><h1>{title}</h1>{children}</div>;
 }
 
@@ -27,7 +28,7 @@ export function PoolList({ data }: { data: Rotation }) {
       {list.map((s, i) => (
         <li key={s.id}>
           <Link href={`/app/pools/${s.id}`} aria-label={`${byId(s.id).name}, latest day APY ${pct(s.day)}, 7-day mean ${pct(week(data.apy[s.id]))}, score ${pct(s.score)}`}>
-            <span><strong>{byId(s.id).name}</strong>{i === 0 && <em>Top score</em>}</span>
+            <span><PoolIcons pool={byId(s.id)} /><strong>{byId(s.id).name}</strong>{i === 0 && <em>Top score</em>}</span>
             <span>{pct(s.day)}</span>
             <span>{pct(week(data.apy[s.id]))}</span>
             <span>{pct(s.score)}</span>
