@@ -44,10 +44,14 @@ export function Motion() {
         if ((e.target as HTMLElement).id === "terms") countFee();
         io.unobserve(e.target);
       }), {rootMargin: "0px 0px -18% 0px"});
-      document.querySelectorAll("main > section:not(.hero)").forEach(s => io.observe(s));
+      document.querySelectorAll("main > section:not(.hero), .foot").forEach(s => io.observe(s));
 
+      const band = document.querySelector<HTMLElement>(".band")!, hero = document.querySelector<HTMLElement>(".hero")!;
       const list = document.querySelector<HTMLElement>(".how ol")!, steps = [...list.children];
       const onScroll = () => {
+        const b = band.getBoundingClientRect();
+        band.style.setProperty("--t", String(Math.max(0, Math.min(1, (innerHeight - b.top) / (innerHeight + b.height)))));
+        hero.style.setProperty("--y", `${Math.min(scrollY, innerHeight)}px`);
         const mark = innerHeight * .65, r = list.getBoundingClientRect();
         list.style.setProperty("--s", String(Math.max(0, Math.min(1, (mark - r.top) / r.height))));
         steps.forEach(li => li.classList.toggle("on", li.getBoundingClientRect().top < mark));

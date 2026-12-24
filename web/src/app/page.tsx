@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { Climb } from "@/components/Climb";
 import { Dial } from "@/components/Dial";
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
 import { PayoutTabs } from "@/components/PayoutTabs";
 import { PoolTable } from "@/components/PoolTable";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Band, FeeFlow, Guards, RangePlay } from "@/components/Sections";
 import { livePools } from "@/lib/llama";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +27,15 @@ export default async function Home() {
     <p className="status">In development. Deposits are not open and the contracts are not audited. <a href="#terms">Read the risks</a>.</p>
   </div>
   <Dial pools={pools} />
+  <dl className="ledger">
+    <div><dt>Minimum gap between rotations</dt><dd>1 hour</dd></div>
+    <div><dt>Liquidity across candidates</dt><dd>${(pools.reduce((t, p) => t + p.tvl, 0) / 1e6).toFixed(1)}M</dd></div>
+    <div><dt>Candidate pools</dt><dd>{pools.length}</dd></div>
+    <div><dt>Performance fee on LP fees</dt><dd>10%</dd></div>
+  </dl>
 </section>
+
+<Band pools={pools} />
 
 <section id="pools" className="sheet">
   <div className="head">
@@ -35,6 +46,8 @@ export default async function Home() {
   <p className="note">APY comes from trading fees only and is a pool-wide average. It changes daily and does not include price loss.</p>
   <p className="next"><Link href="/app/pools">See how the rotation rule scores these pools today</Link></p>
 </section>
+
+<RangePlay />
 
 <section id="how" className="how">
   <h2>What happens to your USDG</h2>
@@ -48,6 +61,10 @@ export default async function Home() {
   <PayoutTabs />
   <p className="next"><Link href="/app/activity">Replay the rotation rule on past data</Link></p>
 </section>
+
+<Climb pools={pools} />
+
+<FeeFlow />
 
 <section id="terms" className="terms">
   <div className="fee">
@@ -64,6 +81,8 @@ export default async function Home() {
     </dl>
   </div>
 </section>
+
+<Guards />
 
 <section id="roadmap" className="road">
   <h2>Each release ends with a public transaction you can open</h2>
@@ -83,16 +102,13 @@ export default async function Home() {
 </section>
 
 <section className="closing">
-  <h2>Check the rule before you trust it</h2>
+  <h2>Check the rule before you trust it.</h2>
   <p>The preview shows live pool scores and a replay of past moves. It never asks you to send tokens.</p>
-  <p><Link className="btn" href="/app">Open vault preview</Link></p>
+  <p className="actions"><Link className="btn" href="/app">Open vault preview</Link><Link className="btn ghost" href="/docs">Read the docs</Link></p>
 </section>
 </main>
 
-<footer>
-  <p><img src="mark.svg" alt="" width={20} height={25} /> ARSY. Auto-Rotating Stock Yield.</p>
-  <p>Not investment advice. ARSY is not affiliated with or endorsed by Robinhood or Uniswap. Company logos belong to their owners and only identify each Stock Token. <a href="https://docs.robinhood.com/rhj/restricted-jurisdictions" rel="noopener">Restricted jurisdictions</a></p>
-</footer>
+<SiteFooter />
       <Motion />
     </>
   );
